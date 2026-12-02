@@ -1,7 +1,6 @@
 node_modules
 auth
 qr.png
-.env
 .git
 .gitignore
 npm-debug.log
