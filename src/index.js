@@ -90,7 +90,7 @@ async function startBot() {
     }
 
     if (connection === 'open') {
-      console.log(`[bot] connected as ${sock.user?.id || 'unknown'}. Waiting for "${config.command}"...`)
+      console.log(`[bot] connected as ${sock.user?.id || 'unknown'}. Waiting for "${config.command}" or ".s"...`)
     }
 
     if (connection === 'close') {
@@ -125,7 +125,9 @@ async function startBot() {
       if (!config.allowSelf && m.key?.fromMe) continue
       if (!m.message) continue
 
-      const videoMsg = extractCommandVideo(m.message, config.command)
+      const videoMsg =
+        extractCommandVideo(m.message, config.command) ||
+        extractCommandVideo(m.message, '.s')
       if (!videoMsg) continue
 
       stickerQueue.enqueue(sock, m, videoMsg)

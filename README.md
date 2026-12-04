@@ -64,8 +64,8 @@ Key technical details:
 
 ## Usage
 
-- Send a video with caption `.soundsticker` (or your configured `COMMAND`), **or**
-- Reply to any video in an allowed chat with `.soundsticker`.
+- Send a video with caption `.soundsticker` (or your configured `COMMAND`) or `.s`, **or**
+- Reply to any video in an allowed chat with `.soundsticker` (or your configured `COMMAND`) or `.s`.
 
 Reactions show job progress:
 - `⏳` Processing video
