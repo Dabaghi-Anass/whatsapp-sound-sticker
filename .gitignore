@@ -11,9 +11,7 @@ logs/
 *.log
 
 # Environment configuration
-.env
-.env.local
-.env.*.local
+
 
 # OS / editor artifacts
 .DS_Store
