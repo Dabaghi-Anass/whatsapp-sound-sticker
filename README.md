@@ -2,7 +2,7 @@
 
 A Node.js WhatsApp bot built on [Baileys](https://github.com/WhiskeySockets/Baileys) that converts videos with audio into **square (non-rounded) animated sound stickers**.
 
-Send a video with the trigger caption — or reply to an existing video with the trigger command — and the bot replies with an animated sticker that plays the video's original sound natively in WhatsApp.
+Send a video with the trigger caption — or reply to an existing video with the trigger command — and the bot replies with an animated sticker that plays the video's original sound natively in WhatsApp. You can also reply to an image with `/video <prompt>` to generate a short video with Magic Hour.
 
 ## Context
 
@@ -66,6 +66,9 @@ Key technical details:
 
 - Send a video with caption `.soundsticker` (or your configured `COMMAND`), **or**
 - Reply to any video in an allowed chat with `.soundsticker`.
+- Reply to an image with `/video <prompt>` (for example, `/video slow orbit, soft studio lighting`).
+
+The `/video` command uses Magic Hour's `minimax-h3` image-to-video model at 480p with audio enabled. Set `MAGIC_HOUR_API_KEY` in your environment or `.env` file to enable it. The generated video is sent back into the chat.
 
 Reactions show job progress:
 - `⏳` Processing video
@@ -87,6 +90,7 @@ Reactions show job progress:
 | `MAX_VIDEO_SECONDS` | `10` | Optional max video duration in seconds (`0` disables trimming) |
 | `MAX_AUDIO_SECONDS` | `9.9` | Optional max audio duration in seconds (`0` disables trimming) |
 | `MAX_WEBP_BYTES` | `1000000` | Maximum WebP file size in bytes (~1 MB ceiling for animated playback) |
+| `MAGIC_HOUR_API_KEY` | *(required for `/video`)* | Magic Hour API key for image-to-video generation |
 | `HTTPS_PROXY` | *(empty)* | Optional HTTP/HTTPS proxy URL |
 
 See [.env.example](.env.example) for all options.

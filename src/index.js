@@ -13,6 +13,7 @@ const {
 } = require('@whiskeysockets/baileys')
 const { config, isJidAllowed } = require('./config')
 const { StickerQueue, extractCommandVideo } = require('./sticker')
+const { VideoQueue, extractImageVideoCommand } = require('./video')
 
 function assertProtoPatched() {
   const hasField134 = 'audioStickerMessage' in proto.Message.prototype
@@ -38,6 +39,7 @@ function describeScope() {
 }
 
 const stickerQueue = new StickerQueue(config)
+const videoQueue = new VideoQueue(config)
 let activeSock = null
 let reconnectTimer = null
 let shuttingDown = false
@@ -49,7 +51,7 @@ async function startBot() {
   const { version } = await fetchLatestBaileysVersion()
   const agent = config.proxyUrl ? new HttpsProxyAgent(config.proxyUrl) : undefined
 
-  console.log(`[bot] Baileys v${version.join('.')} | command: ${config.command}`)
+  console.log(`[bot] Baileys v${version.join('.')} | commands: ${config.command}, /video`)
   console.log(`[bot] scope: ${describeScope()}`)
   const videoLimit = config.maxVideoSeconds > 0 ? `${config.maxVideoSeconds}s` : 'unlimited'
   const audioLimit = config.maxAudioSeconds > 0 ? `${config.maxAudioSeconds}s` : 'unlimited'
@@ -90,7 +92,7 @@ async function startBot() {
     }
 
     if (connection === 'open') {
-      console.log(`[bot] connected as ${sock.user?.id || 'unknown'}. Waiting for "${config.command}"...`)
+      console.log(`[bot] connected as ${sock.user?.id || 'unknown'}. Waiting for "${config.command}" and "/video"...`)
     }
 
     if (connection === 'close') {
@@ -126,9 +128,13 @@ async function startBot() {
       if (!m.message) continue
 
       const videoMsg = extractCommandVideo(m.message, config.command)
-      if (!videoMsg) continue
+      if (videoMsg) {
+        stickerQueue.enqueue(sock, m, videoMsg)
+        continue
+      }
 
-      stickerQueue.enqueue(sock, m, videoMsg)
+      const imageVideoCommand = extractImageVideoCommand(m.message)
+      if (imageVideoCommand) videoQueue.enqueue(sock, m, imageVideoCommand)
     }
   })
 }

@@ -10,7 +10,7 @@
     "start": "node src/index.js",
     "patch": "node scripts/patch-baileys.js",
     "postinstall": "node scripts/patch-baileys.js",
-    "check": "node --check src/index.js && node --check src/config.js && node --check src/exif.js && node --check src/media.js && node --check src/sticker.js && node --check scripts/patch-baileys.js"
+    "check": "node --check src/index.js && node --check src/config.js && node --check src/exif.js && node --check src/media.js && node --check src/sticker.js && node --check src/video.js && node --check scripts/patch-baileys.js"
   },
   "keywords": [
     "whatsapp",
@@ -27,6 +27,7 @@
     "@whiskeysockets/baileys": "7.0.0-rc14",
     "dotenv": "^16.4.7",
     "https-proxy-agent": "^9.1.0",
+    "magic-hour": "^0.101.4",
     "nodemon": "^3.1.14",
     "pino": "^10.4.0",
     "qrcode": "^1.5.4"

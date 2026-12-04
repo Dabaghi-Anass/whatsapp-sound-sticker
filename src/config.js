@@ -60,6 +60,7 @@ const config = {
   proxyUrl: process.env.HTTPS_PROXY || process.env.HTTP_PROXY || '',
   ffmpegBin: process.env.FFMPEG_PATH || 'ffmpeg',
   ffprobeBin: process.env.FFPROBE_PATH || 'ffprobe',
+  magicHourApiKey: process.env.MAGIC_HOUR_API_KEY || '',
 }
 
 function isJidAllowed(jid) {
